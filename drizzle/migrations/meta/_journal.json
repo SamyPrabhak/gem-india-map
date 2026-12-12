@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797106618192,
+      "tag": "0000_create_magazine_access_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797106646447,
+      "tag": "0001_protect_magazine_reader_access",
+      "breakpoints": true
+    }
+  ]
 }
