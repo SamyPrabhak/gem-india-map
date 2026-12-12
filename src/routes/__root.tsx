@@ -168,7 +168,15 @@ function Header() {
         >
           The Jewels of <span className="text-[color:var(--gold)]">India</span>
         </Link>
-        <nav className="flex shrink-0 items-baseline gap-2 sm:gap-3">
+        <nav className="flex shrink-0 items-baseline gap-3 sm:gap-4">
+          <Link
+            to="/lookbook"
+            activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
+            inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
+            className="label-gold !text-sm font-medium transition !leading-none"
+          >
+            Lookbook
+          </Link>
           <div className="flex flex-col items-end">
             <Link
               to="/directory"

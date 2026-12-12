@@ -7,3 +7,4 @@
 - [ ] Confirm both datasets match their latest spreadsheets
 - [x] Check map, directory, state pages, images, and phone layouts
 - [x] Fix issues found and verify the site is error-free
+- [x] Create and verify the Lookbook page
