@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DirectoryRouteImport } from './routes/directory'
 import { Route as LookbookRouteImport } from './routes/lookbook'
+import { Route as MagazineRouteImport } from './routes/magazine'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StateSlugRouteImport } from './routes/state.$slug'
 
@@ -30,6 +31,11 @@ const LookbookRoute = LookbookRouteImport.update({
   path: '/lookbook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MagazineRoute = MagazineRouteImport.update({
+  id: '/magazine',
+  path: '/magazine',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/directory': typeof DirectoryRoute
   '/lookbook': typeof LookbookRoute
+  '/magazine': typeof MagazineRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/state/$slug': typeof StateSlugRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/directory': typeof DirectoryRoute
   '/lookbook': typeof LookbookRoute
+  '/magazine': typeof MagazineRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/state/$slug': typeof StateSlugRoute
 }
@@ -60,19 +68,33 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/directory': typeof DirectoryRoute
   '/lookbook': typeof LookbookRoute
+  '/magazine': typeof MagazineRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/state/$slug': typeof StateSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/directory' | '/lookbook' | '/sitemap.xml' | '/state/$slug'
+  fullPaths:
+    | '/'
+    | '/directory'
+    | '/lookbook'
+    | '/magazine'
+    | '/sitemap.xml'
+    | '/state/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/directory' | '/lookbook' | '/sitemap.xml' | '/state/$slug'
+  to:
+    | '/'
+    | '/directory'
+    | '/lookbook'
+    | '/magazine'
+    | '/sitemap.xml'
+    | '/state/$slug'
   id:
     | '__root__'
     | '/'
     | '/directory'
     | '/lookbook'
+    | '/magazine'
     | '/sitemap.xml'
     | '/state/$slug'
   fileRoutesById: FileRoutesById
@@ -81,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DirectoryRoute: typeof DirectoryRoute
   LookbookRoute: typeof LookbookRoute
+  MagazineRoute: typeof MagazineRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StateSlugRoute: typeof StateSlugRoute
 }
@@ -108,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LookbookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/magazine': {
+      id: '/magazine'
+      path: '/magazine'
+      fullPath: '/magazine'
+      preLoaderRoute: typeof MagazineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -129,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DirectoryRoute: DirectoryRoute,
   LookbookRoute: LookbookRoute,
+  MagazineRoute: MagazineRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StateSlugRoute: StateSlugRoute,
 }
