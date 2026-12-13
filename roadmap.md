@@ -9,5 +9,5 @@
 - [x] Fix issues found and verify the site is error-free
 - [x] Create and verify the Lookbook page
 - [ ] Build The Living Magazine as a separate editorial page
-- [ ] Add access requests, admin approval, and password-protected reader access
-- [ ] Verify magazine layouts, navigation, access gate, and admin flow
+- [ ] Add shared-password reader access without an administrator email
+- [ ] Verify magazine layouts, navigation, and password access
