@@ -346,7 +346,7 @@ function drawLetter(ctx: Ctx, p: Page, im: Imgs) {
   ctx.font = `italic 400 64px "Playfair Display", serif`;
   ctx.fillStyle = INK;
   ctx.fillText(p.signature ?? "", colX(6), 1400);
-  caps(ctx, `${p.name} — ${p.role}`, colX(6), 1450, 14, SOFT, 600, 2.5);
+  caps(ctx, `${p.name}, ${p.role}`, colX(6), 1450, 14, SOFT, 600, 2.5);
 }
 function drawNews(ctx: Ctx, p: Page, im: Imgs) {
   textBlock(ctx, p.title ?? "", M, 200, CW, 90, `700 86px ${F.head}`, INK);

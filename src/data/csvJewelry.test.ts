@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { getCsvRegion, getPopupPieces } from "./csvJewelry";
+import { getCsvRegion, getPopupPieces } from "./csvJewelry.ts";
 
 describe("map jewellery previews", () => {
   test("Tamil Nadu shows four styles", () => {

@@ -1,5 +1,3 @@
-import { firstIssue } from "./issue-1";
-
 export type CoverLine = { kicker: string; text: string };
 
 export type Page = {
@@ -52,11 +50,3 @@ export type Issue = {
   price?: string;
   pages: Page[];
 };
-
-export const issues: Record<string, Issue> = {
-  "1": firstIssue,
-};
-
-export function getIssue(id: string): Issue | undefined {
-  return issues[id];
-}

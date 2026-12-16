@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { bendLeaf, COLS, flippedForPage, parsePageHash, ROWS, spreadLabel } from "./leafMath";
+import { bendLeaf, COLS, flippedForPage, parsePageHash, ROWS, spreadLabel } from "./leafMath.ts";
 
 describe("magazine spread maths", () => {
   test("shows the cover alone when closed", () => assert.equal(spreadLabel(0, 16), "1 / 16"));

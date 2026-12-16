@@ -158,6 +158,10 @@ main {
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-paper: var(--magazine-paper);
+  --color-ink: var(--magazine-ink);
+  --color-accent-ink: var(--magazine-accent-ink);
+  --shadow-float: 0 12px 40px -12px oklch(0 0 0 / 55%);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -253,6 +257,34 @@ main {
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+/* The Living Magazine keeps the reference project's dark reading room scoped to its route. */
+.magazine-shell {
+  --radius: 0.75rem;
+  --font-display: "Bodoni Moda", "Playfair Display", serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --background: oklch(0.26 0.018 60);
+  --foreground: oklch(0.95 0.015 80);
+  --card: oklch(0.3 0.02 60);
+  --card-foreground: oklch(0.95 0.015 80);
+  --popover: oklch(0.3 0.02 60);
+  --popover-foreground: oklch(0.95 0.015 80);
+  --primary: oklch(0.62 0.15 38);
+  --primary-foreground: oklch(0.98 0.01 80);
+  --secondary: oklch(0.34 0.02 60);
+  --secondary-foreground: oklch(0.95 0.015 80);
+  --muted: oklch(0.34 0.02 60);
+  --muted-foreground: oklch(0.74 0.025 75);
+  --accent: oklch(0.36 0.03 55);
+  --accent-foreground: oklch(0.95 0.015 80);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.62 0.15 38);
+  --magazine-paper: oklch(0.96 0.015 85);
+  --magazine-ink: oklch(0.2 0.01 60);
+  --magazine-accent-ink: oklch(0.5 0.16 35);
 }
 
 /* Slim gold lotus frame inspired by traditional carved jewellery borders */

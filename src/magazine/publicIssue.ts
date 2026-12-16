@@ -41,12 +41,11 @@ const openPages: Page[] = [
   },
 ];
 
-const lockedPages: Page[] = Array.from({ length: 13 }, (_, index) => ({
+const lockedPages: Page[] = Array.from({ length: 13 }, () => ({
   type: "body",
   section: "Private edition",
   title: "Reader access required",
   paragraphs: ["Enter the shared password to open the rest of this issue."],
-  pageNumber: index + 4,
 }));
 
 export const publicIssue: Issue = {

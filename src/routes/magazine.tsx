@@ -19,7 +19,7 @@ import { playFlip } from "@/magazine/sound";
 import type { SceneHandlers, SceneState } from "@/magazine/MagazineScene";
 import { ReadingView } from "@/magazine/ReadingView";
 import { PasswordDialog } from "@/magazine/PasswordDialog";
-import { getMagazineIssue } from "@/magazine/access.functions";
+import { getMagazineIssue } from "@/lib/magazine.functions";
 import { previewIssue, publicIssue } from "@/magazine/publicIssue";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -64,11 +64,12 @@ function Thumb({ page, number }: { page: Page; number: number }) {
 }
 
 function MagazineReader() {
+  const initialPage = useRef(parsePageHash(window.location.hash) ?? 1);
   const [issue, setIssue] = useState<Issue>(publicIssue);
   const [access, setAccess] = useState<"checking" | "locked" | "unlocked">("checking");
   const [accessOpen, setAccessOpen] = useState(false);
-  const [flipped, setFlipped] = useState(0);
-  const [side, setSide] = useState<"left" | "right">("right");
+  const [flipped, setFlipped] = useState(() => flippedForPage(Math.min(initialPage.current, 3), publicIssue.pages.length));
+  const [side, setSide] = useState<"left" | "right">(() => initialPage.current === 2 ? "left" : "right");
   const [zoom, setZoom] = useState<SceneState["zoom"]>(null);
   const [muted, setMuted] = useState(false);
   const [thumbs, setThumbs] = useState(false);
@@ -78,7 +79,7 @@ function MagazineReader() {
   const [ready, setReady] = useState(false);
   const mobile = useIsMobile();
   const jumpTimer = useRef<number | null>(null);
-  const pendingPage = useRef<number | null>(null);
+  const pendingPage = useRef<number | null>(initialPage.current > 3 ? initialPage.current : null);
   const pages = issue.pages.length;
   const leafTotal = leafCount(pages);
 
@@ -164,11 +165,17 @@ function MagazineReader() {
     let active = true;
     getMagazineIssue()
       .then((result) => {
-        if (active && result.unlocked) unlock(result.issue);
-        else if (active) setAccess("locked");
+        if (!active) return;
+        if (result.unlocked) unlock(result.issue);
+        else {
+          setAccess("locked");
+          if (pendingPage.current) setAccessOpen(true);
+        }
       })
       .catch(() => {
-        if (active) setAccess("locked");
+        if (!active) return;
+        setAccess("locked");
+        if (pendingPage.current) setAccessOpen(true);
       });
     return () => {
       active = false;
@@ -194,8 +201,19 @@ function MagazineReader() {
   const visible = visiblePages(flipped, pages);
   const currentPage = mobile ? (visible.length === 2 ? (side === "left" ? visible[0] : visible[1]) : visible[0]) : visible[0];
   useEffect(() => {
-    if (currentPage) history.replaceState(null, "", `#page-${currentPage}`);
-  }, [currentPage]);
+    if (currentPage && !(access !== "unlocked" && pendingPage.current)) {
+      history.replaceState(null, "", `#page-${currentPage}`);
+    }
+  }, [access, accessOpen, currentPage]);
+
+  useEffect(() => {
+    const onHash = () => {
+      const page = parsePageHash(window.location.hash);
+      if (page && page !== currentPage) jump(page);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [currentPage, jump]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

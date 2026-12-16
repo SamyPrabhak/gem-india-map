@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { KeyRound, LoaderCircle, X } from "lucide-react";
 import type { Issue } from "@/content/issues";
-import { unlockMagazine } from "./access.functions";
+import { unlockMagazine } from "@/lib/magazine.functions";
 
 export function PasswordDialog({ onClose, onUnlock }: { onClose: () => void; onUnlock: (issue: Issue) => void }) {
   const [password, setPassword] = useState("");
@@ -31,7 +31,7 @@ export function PasswordDialog({ onClose, onUnlock }: { onClose: () => void; onU
       }
       onUnlock(result.issue);
     } catch {
-      setError("That password does not match. Please try again.");
+      setError("We couldn't open the issue. Please try again.");
     } finally {
       setBusy(false);
     }

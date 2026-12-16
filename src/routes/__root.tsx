@@ -130,7 +130,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Philosopher:wght@400;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Philosopher:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap",
       },
       {
         rel: "stylesheet",
@@ -168,21 +168,29 @@ function Header() {
         >
           The Jewels of <span className="text-[color:var(--gold)]">India</span>
         </Link>
-        <nav className="flex shrink-0 items-baseline gap-3 sm:gap-4">
+        <nav className="flex shrink-0 items-baseline gap-2 min-[400px]:gap-3 sm:gap-4">
           <Link
             to="/lookbook"
             activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
             inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
-            className="label-gold !text-sm font-medium transition !leading-none"
+            className="label-gold !text-sm font-medium transition !leading-none max-[380px]:!text-[10px]"
           >
             Lookbook
+          </Link>
+          <Link
+            to="/magazine"
+            activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
+            inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
+            className="label-gold !text-sm font-medium transition !leading-none max-[380px]:!text-[10px]"
+          >
+            Magazine
           </Link>
           <div className="flex flex-col items-end">
             <Link
               to="/directory"
               activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
               inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
-              className="label-gold !text-sm font-medium transition !leading-none"
+              className="label-gold !text-sm font-medium transition !leading-none max-[380px]:!text-[10px]"
             >
               Directory
             </Link>

@@ -28,7 +28,7 @@ function PageBlock({ page, n }: { page: Page; n: number }) {
         </>
       )}
       {page.type === "ad" && (
-        <p className="mt-2 italic text-muted-foreground">Advertisement — {page.brand}: {page.tagline} {page.smallprint}</p>
+        <p className="mt-2 italic text-muted-foreground">Advertisement: {page.brand}: {page.tagline} {page.smallprint}</p>
       )}
       {page.kicker && <p className="mt-2 font-sans text-sm uppercase tracking-widest">{page.kicker}</p>}
       {page.title && page.type !== "photo" && <h2 className="mt-2 font-display text-4xl leading-tight">{page.title}</h2>}
@@ -42,7 +42,7 @@ function PageBlock({ page, n }: { page: Page; n: number }) {
           {page.entries.map((e) => (
             <li key={e.page}>
               <a href={`#read-page-${e.page}`} className="underline-offset-4 hover:underline">
-                <span className="font-sans text-primary">{e.page}</span> — <strong>{e.title}</strong>. {e.dek}
+                <span className="font-sans text-primary">{e.page}</span>: <strong>{e.title}</strong>. {e.dek}
               </a>
             </li>
           ))}
