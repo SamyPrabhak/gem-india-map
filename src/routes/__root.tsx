@@ -169,30 +169,14 @@ function Header() {
           The Jewels of <span className="text-[color:var(--gold)]">India</span>
         </Link>
         <nav className="flex shrink-0 items-baseline gap-2 min-[400px]:gap-3 sm:gap-4">
-          <Link
-            to="/lookbook"
-            activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
-            inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
-            className="label-gold !text-sm font-medium transition !leading-none max-[380px]:!text-[10px]"
-          >
-            Lookbook
-          </Link>
-          <Link
-            to="/magazine"
-            activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
-            inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
-            className="label-gold !text-sm font-medium transition !leading-none max-[380px]:!text-[10px]"
-          >
-            Magazine
-          </Link>
           <div className="flex flex-col items-end">
             <Link
-              to="/directory"
+              to="/magazine"
               activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
               inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
               className="label-gold !text-sm font-medium transition !leading-none max-[380px]:!text-[10px]"
             >
-              Directory
+              Magazine
             </Link>
             <div className="relative -mt-1 self-end">
               <span className="new-badge">New</span>
@@ -201,6 +185,14 @@ function Header() {
               <span className="badge-sparkle sparkle-3">✦</span>
             </div>
           </div>
+          <Link
+            to="/directory"
+            activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
+            inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
+            className="label-gold !text-sm font-medium transition !leading-none max-[380px]:!text-[10px]"
+          >
+            Directory
+          </Link>
         </nav>
       </div>
     </header>

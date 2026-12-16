@@ -22,6 +22,7 @@ import { PasswordDialog } from "@/magazine/PasswordDialog";
 import { getMagazineIssue } from "@/lib/magazine.functions";
 import { previewIssue, publicIssue } from "@/magazine/publicIssue";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Button } from "@/components/ui/button";
 
 const MagazineScene = lazy(() => import("@/magazine/MagazineScene").then((module) => ({ default: module.MagazineScene })));
 const title = "The Living Magazine | The Jewels of India";
@@ -96,6 +97,10 @@ function MagazineReader() {
   }, []);
 
   const go = useCallback((nextFlipped: number, nextSide?: "left" | "right") => {
+    if (jumpTimer.current !== null) {
+      window.clearInterval(jumpTimer.current);
+      jumpTimer.current = null;
+    }
     const bounded = Math.max(0, Math.min(leafTotal, nextFlipped));
     if (bounded > 1 && access !== "unlocked") {
       requestPage(visiblePages(bounded, pages)[0] ?? 4);
@@ -143,7 +148,13 @@ function MagazineReader() {
         return;
       }
       if (!muted) playFlip(0.08);
-      setFlipped(current + Math.sign(target - current));
+      const nextFlipped = current + Math.sign(target - current);
+      if (nextFlipped === target) {
+        if (jumpTimer.current !== null) window.clearInterval(jumpTimer.current);
+        jumpTimer.current = null;
+        setSide(target === 0 ? "right" : target === leafTotal ? "left" : targetSide);
+      }
+      setFlipped(nextFlipped);
     }, 85);
   }, [access, leafTotal, muted, pages, requestPage]);
 
@@ -278,18 +289,18 @@ function MagazineReader() {
           <p className="mt-1 hidden font-sans text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:block">Issue 01 · December 2026</p>
         </div>
         <div className="pointer-events-auto flex shrink-0 items-center gap-0.5 rounded-full border border-border bg-card/75 p-1 shadow-float backdrop-blur-md">
-          <button className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 font-sans text-sm hover:bg-foreground/10 sm:px-3" onClick={() => setToc(true)}>
+          <Button variant="ghost" className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 font-sans text-sm hover:bg-foreground/10 sm:px-3" onClick={() => setToc(true)}>
             <List className="h-4 w-4" /> <span className="hidden lg:inline">Contents</span>
-          </button>
-          <button className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 font-sans text-sm hover:bg-foreground/10 sm:px-3" onClick={() => setReading(true)}>
+          </Button>
+          <Button variant="ghost" className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 font-sans text-sm hover:bg-foreground/10 sm:px-3" onClick={() => setReading(true)}>
             <BookOpen className="h-4 w-4" /> <span className="hidden lg:inline">Reading mode</span>
-          </button>
-          <button className={buttonClass} aria-label={muted ? "Turn sound on" : "Mute sound"} aria-pressed={muted} onClick={() => setMuted((value) => !value)}>
+          </Button>
+          <Button variant="ghost" className={buttonClass} aria-label={muted ? "Turn sound on" : "Mute sound"} aria-pressed={muted} onClick={() => setMuted((value) => !value)}>
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-          </button>
-          <button className={buttonClass} aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"} onClick={toggleFullscreen}>
+          </Button>
+          <Button variant="ghost" className={buttonClass} aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"} onClick={toggleFullscreen}>
             {fullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -303,14 +314,17 @@ function MagazineReader() {
         <nav aria-label="Magazine spreads" className="absolute inset-x-0 bottom-20 flex justify-center px-4">
           <div className="flex max-w-full gap-2 overflow-x-auto rounded-xl border border-border bg-card/85 p-2 shadow-float backdrop-blur-md">
             {spreads.map((spread, index) => (
-              <button
+              <Button variant="ghost"
                 key={index}
                 onClick={() => jump(spread[0] ?? 1)}
                 aria-label={`Go to page ${spread.join(" and ")}`}
-                className={`flex shrink-0 gap-px rounded p-1 transition ${index === flipped ? "bg-primary/30 ring-1 ring-primary" : "hover:bg-foreground/10"}`}
+                className={`flex h-auto shrink-0 gap-px rounded p-1 transition ${index === flipped ? "bg-primary/30 ring-1 ring-primary" : "hover:bg-foreground/10"}`}
               >
-                {spread.map((number) => <Thumb key={number} page={issue.pages[number - 1]!} number={number} />)}
-              </button>
+                {spread.map((number) => {
+                  const page = issue.pages[number - 1];
+                  return page ? <Thumb key={number} page={page} number={number} /> : null;
+                })}
+              </Button>
             ))}
           </div>
         </nav>
@@ -318,11 +332,11 @@ function MagazineReader() {
 
       <div className="absolute inset-x-0 bottom-4 flex justify-center px-3">
         <div className="flex items-center gap-1 rounded-full border border-border bg-card/80 p-1 shadow-float backdrop-blur-md">
-          <button className={buttonClass} aria-label="Previous page" onClick={previous} disabled={flipped === 0 && side === "right"}><ChevronLeft className="h-5 w-5" /></button>
+          <Button variant="ghost" className={buttonClass} aria-label="Previous page" onClick={previous} disabled={flipped === 0 && side === "right"}><ChevronLeft className="h-5 w-5" /></Button>
           <span className="min-w-20 text-center font-sans text-sm tabular-nums sm:min-w-24" aria-live="polite">{label}</span>
-          <button className={buttonClass} aria-label="Next page" onClick={next} disabled={flipped === leafTotal}><ChevronRight className="h-5 w-5" /></button>
+          <Button variant="ghost" className={buttonClass} aria-label="Next page" onClick={next} disabled={flipped === leafTotal}><ChevronRight className="h-5 w-5" /></Button>
           <span className="mx-1 h-5 w-px bg-border" />
-          <button className={buttonClass} aria-label="Show all spreads" aria-pressed={thumbs} onClick={() => setThumbs((value) => !value)}><LayoutGrid className="h-4 w-4" /></button>
+          <Button variant="ghost" className={buttonClass} aria-label="Show all spreads" aria-pressed={thumbs} onClick={() => setThumbs((value) => !value)}><LayoutGrid className="h-4 w-4" /></Button>
         </div>
       </div>
 
@@ -340,19 +354,19 @@ function MagazineReader() {
                 <p className="font-sans text-[10px] uppercase tracking-[0.24em] text-accent-ink">Issue 01</p>
                 <h2 className="mt-1 font-display text-5xl">Contents</h2>
               </div>
-              <button aria-label="Close contents" className="rounded-full p-2 hover:bg-ink/10" onClick={() => setToc(false)}><X className="h-5 w-5" /></button>
+              <Button variant="ghost" aria-label="Close contents" className="rounded-full p-2 hover:bg-ink/10" onClick={() => setToc(false)}><X className="h-5 w-5" /></Button>
             </div>
             <ol className="mt-6 divide-y divide-ink/15">
               {tocPage.entries?.map((entry) => (
                 <li key={entry.page}>
-                  <button className="flex w-full gap-4 py-3 text-left transition hover:opacity-70" onClick={() => jump(entry.page)}>
+                  <Button variant="ghost" className="flex h-auto w-full justify-start gap-4 whitespace-normal py-3 text-left transition hover:opacity-70" onClick={() => jump(entry.page)}>
                     <span className="w-8 font-display text-2xl text-accent-ink">{String(entry.page).padStart(2, "0")}</span>
                     <span>
                       <span className="block font-sans text-[10px] uppercase tracking-[0.2em] opacity-60">{entry.section}</span>
                       <span className="block font-serif text-lg font-semibold">{entry.title}</span>
                       <span className="block font-serif text-sm italic opacity-70">{entry.dek}</span>
                     </span>
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ol>

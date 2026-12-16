@@ -6,3 +6,4 @@
 - Keep shared not-found UI outside route files so route splitting does not remove a component referenced by another component.
 - Use StylePhoto for spreadsheet jewellery images on both map popups and state pages so failed photos share the same fallback and lightbox behavior.
 - Keep the full magazine issue reachable only from its session-checked server function; client-safe issue modules contain open pages and locked placeholders only so protected copy never ships before unlock.
+- Preserve removed published content addresses with permanent redirects and exclude them from the sitemap so existing links remain usable without retaining duplicate pages.
