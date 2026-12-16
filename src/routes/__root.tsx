@@ -165,7 +165,7 @@ function Header() {
   const menuButton = useRef<HTMLButtonElement>(null);
   return (
     <header
-      className="bg-[color:var(--ivory)]/90 px-4 py-4 backdrop-blur-sm sm:px-5"
+      className="px-4 pt-4 sm:px-5 md:bg-[color:var(--ivory)]/90 md:px-5 md:py-4 md:backdrop-blur-sm"
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
           setMenuOpen(false);
@@ -173,7 +173,7 @@ function Header() {
         }
       }}
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 md:flex md:items-baseline md:justify-between">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 rounded-[24px] border border-[color:var(--gold-border)]/45 bg-[color:var(--ivory)]/95 px-4 py-3 shadow-lg backdrop-blur-sm md:flex md:items-baseline md:justify-between md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
@@ -195,9 +195,9 @@ function Header() {
         <nav
           id="page-navigation"
           aria-label="Main navigation"
-          className={`${menuOpen ? "flex" : "hidden"} col-span-2 mt-3 flex-col items-start gap-2 border-t border-[color:var(--gold-border)] pt-3 md:mt-0 md:flex md:shrink-0 md:flex-row md:items-baseline md:gap-4 md:border-0 md:pt-0`}
+          className={`${menuOpen ? "flex" : "hidden"} col-span-2 mt-2 flex-col items-center gap-1 border-t border-[color:var(--gold-border)]/45 px-2 pb-1 pt-2 text-center md:mt-0 md:flex md:shrink-0 md:flex-row md:items-baseline md:gap-4 md:border-0 md:p-0`}
         >
-          <div className="flex min-h-11 items-center gap-3 md:min-h-0 md:flex-col md:items-end md:gap-0">
+          <div className="flex min-h-11 items-center justify-center gap-3 md:min-h-0 md:flex-col md:items-end md:gap-0">
             <Link
               to="/magazine"
               onClick={() => setMenuOpen(false)}
