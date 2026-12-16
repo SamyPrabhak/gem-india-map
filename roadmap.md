@@ -10,6 +10,6 @@
 - [x] Create and verify the Lookbook page
 - [x] Build The Living Magazine as a separate editorial page
 - [x] Add shared-password reader access without an administrator email
-- [ ] Verify magazine layouts, navigation, and password access
+- [x] Verify magazine layouts, navigation, and password access
 
 - [x] Move the New sparkle to Magazine only and remove the Lookbook page
