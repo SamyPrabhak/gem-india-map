@@ -195,9 +195,9 @@ function Header() {
         <nav
           id="page-navigation"
           aria-label="Main navigation"
-          className={`${menuOpen ? "flex" : "hidden"} col-span-2 mt-2 flex-col items-center gap-1 border-t border-[color:var(--gold-border)]/45 px-2 pb-1 pt-2 text-center md:mt-0 md:flex md:shrink-0 md:flex-row md:items-baseline md:gap-4 md:border-0 md:p-0`}
+          className={`${menuOpen ? "flex" : "hidden"} col-span-2 mt-2 flex-col items-end gap-1 border-t border-[color:var(--gold-border)]/45 px-2 pb-1 pt-2 text-right md:mt-0 md:flex md:shrink-0 md:flex-row md:items-baseline md:gap-4 md:border-0 md:p-0`}
         >
-          <div className="flex min-h-11 items-center justify-center gap-3 md:min-h-0 md:flex-col md:items-end md:gap-0">
+          <div className="flex min-h-11 items-center justify-end gap-3 md:min-h-0 md:flex-col md:items-end md:gap-0">
             <Link
               to="/magazine"
               onClick={() => setMenuOpen(false)}
