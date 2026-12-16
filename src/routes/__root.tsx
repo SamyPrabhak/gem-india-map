@@ -1,4 +1,6 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
 
 import appCss from "../styles.css?url";
 
@@ -159,26 +161,53 @@ export const Route = createRootRoute({
 });
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   return (
-    <header className="bg-[color:var(--ivory)]/90 px-4 py-4 backdrop-blur-sm sm:px-5">
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 sm:flex sm:justify-between">
+    <header
+      className="bg-[color:var(--ivory)]/90 px-4 py-4 backdrop-blur-sm sm:px-5"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 md:flex md:items-baseline md:justify-between">
         <Link
           to="/"
+          onClick={() => setMenuOpen(false)}
           className="min-w-0 font-display text-xl font-semibold leading-tight text-[color:var(--ink)] sm:whitespace-nowrap sm:text-2xl md:text-3xl"
         >
           The Jewels of <span className="text-[color:var(--gold)]">India</span>
         </Link>
-        <nav className="flex shrink-0 items-baseline gap-2 min-[400px]:gap-3 sm:gap-4">
-          <div className="flex flex-col items-end">
+        <button
+          ref={menuButton}
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="page-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-[color:var(--gold-deep)] transition-colors hover:bg-[color:var(--gold)]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gold)] md:hidden"
+        >
+          {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+        </button>
+        <nav
+          id="page-navigation"
+          aria-label="Main navigation"
+          className={`${menuOpen ? "flex" : "hidden"} col-span-2 mt-3 flex-col items-start gap-2 border-t border-[color:var(--gold-border)] pt-3 md:mt-0 md:flex md:shrink-0 md:flex-row md:items-baseline md:gap-4 md:border-0 md:pt-0`}
+        >
+          <div className="flex min-h-11 items-center gap-3 md:min-h-0 md:flex-col md:items-end md:gap-0">
             <Link
               to="/magazine"
+              onClick={() => setMenuOpen(false)}
               activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
               inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
-              className="label-gold !text-sm font-medium transition !leading-none max-[380px]:!text-[10px]"
+              className="label-gold flex min-h-11 items-center !text-sm font-medium transition !leading-none md:min-h-0"
             >
               Magazine
             </Link>
-            <div className="relative -mt-1 self-end">
+            <div className="relative md:-mt-1 md:self-end">
               <span className="new-badge">New</span>
               <span className="badge-sparkle sparkle-1">✦</span>
               <span className="badge-sparkle sparkle-2">✦</span>
@@ -187,9 +216,10 @@ function Header() {
           </div>
           <Link
             to="/directory"
+            onClick={() => setMenuOpen(false)}
             activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
             inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
-            className="label-gold !text-sm font-medium transition !leading-none max-[380px]:!text-[10px]"
+            className="label-gold flex min-h-11 items-center !text-sm font-medium transition !leading-none md:min-h-0"
           >
             Directory
           </Link>
