@@ -197,7 +197,7 @@ function Header() {
           aria-label="Main navigation"
           className={`${menuOpen ? "flex" : "hidden"} col-span-2 mt-2 flex-col items-end gap-1 border-t border-[color:var(--gold-border)]/45 px-2 pb-1 pt-2 text-right md:mt-0 md:flex md:shrink-0 md:flex-row md:items-baseline md:gap-4 md:border-0 md:p-0`}
         >
-          <div className="flex min-h-11 items-center justify-end gap-3 md:min-h-0 md:flex-col md:items-end md:gap-0">
+          <div className="flex min-h-11 flex-col items-end gap-0 pb-2 md:min-h-0 md:pb-0">
             <Link
               to="/magazine"
               onClick={() => setMenuOpen(false)}
@@ -207,7 +207,7 @@ function Header() {
             >
               Magazine
             </Link>
-            <div className="relative md:-mt-1 md:self-end">
+            <div className="relative -mt-1 self-end">
               <span className="new-badge">New</span>
               <span className="badge-sparkle sparkle-1">✦</span>
               <span className="badge-sparkle sparkle-2">✦</span>
