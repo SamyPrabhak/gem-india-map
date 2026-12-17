@@ -8,6 +8,7 @@ export const firstIssue: Issue = {
   pages: [
     {
       type: "cover",
+      title: "Jewels of 2026",
       image: "/magazine/borla.jpg",
       credit: "Borla photograph: Meira Jewellery",
       coverLines: [

@@ -3,6 +3,7 @@ import type { Issue, Page } from "@/content/issues";
 const openPages: Page[] = [
   {
     type: "cover",
+    title: "Jewels of 2026",
     image: "/magazine/borla.jpg",
     credit: "Borla photograph: Meira Jewellery",
     coverLines: [

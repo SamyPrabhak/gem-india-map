@@ -276,25 +276,13 @@ function drawCover(ctx: Ctx, p: Page, issue: Issue, im: Imgs) {
   g.addColorStop(1, "rgba(10,8,6,0.7)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, PW, PH);
-  ctx.font = `700 236px ${F.head}`;
+  ctx.font = `700 128px ${F.head}`;
   ctx.fillStyle = WHITE;
   ctx.textAlign = "center";
   (ctx as unknown as { letterSpacing: string }).letterSpacing = "-4px";
-  ctx.fillText(issue.masthead, PW / 2, 270, PW - 80);
+  ctx.fillText(p.title ?? issue.masthead, PW / 2, 240, PW - 120);
   (ctx as unknown as { letterSpacing: string }).letterSpacing = "0px";
   ctx.textAlign = "left";
-  caps(ctx, `${issue.issueNumber}  ·  ${issue.date}  ·  ${issue.price ?? ""}`, PW / 2, 330, 18, WHITE, 600, 5, "center");
-  let y = PH - 560;
-  for (const cl of p.coverLines ?? []) {
-    caps(ctx, cl.kicker, M, y, 16, "#f2b9a3", 700, 3);
-    y = textBlock(ctx, cl.text, M, y + 48, 560, 48, `italic 400 40px ${F.head}`, WHITE, 2) + 34;
-  }
-  // barcode
-  ctx.fillStyle = WHITE;
-  ctx.fillRect(PW - M - 150, PH - 190, 150, 100);
-  ctx.fillStyle = INK;
-  for (let i = 0; i < 34; i++) if ((i * 7) % 3) ctx.fillRect(PW - M - 140 + i * 4, PH - 180, (i % 4) + 1, 66);
-  credit(ctx, p.credit, PW - M, PH - 60, WHITE, "right");
 }
 function drawAd(ctx: Ctx, p: Page, im: Imgs) {
   cover(ctx, im[p.image!], 0, 0, PW, PH);
