@@ -268,27 +268,41 @@ function folio(ctx: Ctx, num: number, page: Page, issue: Issue, light = false) {
 }
 
 function drawCover(ctx: Ctx, p: Page, issue: Issue) {
-  ctx.fillStyle = "#111111";
+  ctx.fillStyle = "#8b202b";
   ctx.fillRect(0, 0, PW, PH);
-  // Interlaced threads give the black binding a fine woven-cloth surface.
+  // Uneven dye and faded fibers give the crimson binding an antique finish.
+  for (let i = 0; i < 90; i++) {
+    const x = ((i * 379) % PW);
+    const y = ((i * 613) % PH);
+    const radius = 70 + (i % 7) * 26;
+    const dye = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    dye.addColorStop(0, i % 3 === 0 ? "rgba(228,157,112,0.07)" : "rgba(49,8,19,0.09)");
+    dye.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = dye;
+    ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  }
+  // Interlaced threads retain a fine, tactile woven-cloth surface.
   for (let y = 0; y < PH; y += 6) {
-    ctx.fillStyle = y % 12 === 0 ? "#202020" : "#181818";
+    ctx.fillStyle = y % 12 === 0 ? "rgba(234,147,116,0.12)" : "rgba(54,9,24,0.17)";
     ctx.fillRect(0, y, PW, 2);
   }
   for (let x = 0; x < PW; x += 6) {
-    ctx.fillStyle = "rgba(55,55,55,0.35)";
+    ctx.fillStyle = "rgba(243,178,132,0.14)";
     ctx.fillRect(x, 0, 1, PH);
     for (let y = (x % 12 === 0 ? 0 : 6); y < PH; y += 12) {
-      ctx.fillStyle = "rgba(70,70,70,0.25)";
+      ctx.fillStyle = "rgba(245,185,146,0.16)";
       ctx.fillRect(x, y, 3, 2);
     }
   }
   const g = ctx.createLinearGradient(0, 0, PW, PH);
-  g.addColorStop(0, "rgba(255,255,255,0.035)");
+  g.addColorStop(0, "rgba(250,183,137,0.12)");
   g.addColorStop(0.5, "rgba(0,0,0,0)");
-  g.addColorStop(1, "rgba(0,0,0,0.35)");
+  g.addColorStop(1, "rgba(39,4,15,0.32)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, PW, PH);
+  ctx.strokeStyle = "rgba(224,159,113,0.13)";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(5, 5, PW - 10, PH - 10);
   ctx.font = `700 128px ${F.head}`;
   ctx.fillStyle = WHITE;
   ctx.textAlign = "center";
