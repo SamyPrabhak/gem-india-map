@@ -267,22 +267,37 @@ function folio(ctx: Ctx, num: number, page: Page, issue: Issue, light = false) {
   }
 }
 
-function drawCover(ctx: Ctx, p: Page, issue: Issue, im: Imgs) {
-  cover(ctx, im[p.image!], 0, 0, PW, PH);
-  const g = ctx.createLinearGradient(0, 0, 0, PH);
-  g.addColorStop(0, "rgba(10,8,6,0.45)");
-  g.addColorStop(0.3, "rgba(10,8,6,0)");
-  g.addColorStop(0.6, "rgba(10,8,6,0)");
-  g.addColorStop(1, "rgba(10,8,6,0.7)");
+function drawCover(ctx: Ctx, p: Page, issue: Issue) {
+  ctx.fillStyle = "#111111";
+  ctx.fillRect(0, 0, PW, PH);
+  // Interlaced threads give the black binding a fine woven-cloth surface.
+  for (let y = 0; y < PH; y += 6) {
+    ctx.fillStyle = y % 12 === 0 ? "#202020" : "#181818";
+    ctx.fillRect(0, y, PW, 2);
+  }
+  for (let x = 0; x < PW; x += 6) {
+    ctx.fillStyle = "rgba(55,55,55,0.35)";
+    ctx.fillRect(x, 0, 1, PH);
+    for (let y = (x % 12 === 0 ? 0 : 6); y < PH; y += 12) {
+      ctx.fillStyle = "rgba(70,70,70,0.25)";
+      ctx.fillRect(x, y, 3, 2);
+    }
+  }
+  const g = ctx.createLinearGradient(0, 0, PW, PH);
+  g.addColorStop(0, "rgba(255,255,255,0.035)");
+  g.addColorStop(0.5, "rgba(0,0,0,0)");
+  g.addColorStop(1, "rgba(0,0,0,0.35)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, PW, PH);
   ctx.font = `700 128px ${F.head}`;
   ctx.fillStyle = WHITE;
   ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
   (ctx as unknown as { letterSpacing: string }).letterSpacing = "-4px";
-  ctx.fillText(p.title ?? issue.masthead, PW / 2, 240, PW - 120);
+  ctx.fillText(p.title ?? issue.masthead, PW / 2, PH / 2, PW - 160);
   (ctx as unknown as { letterSpacing: string }).letterSpacing = "0px";
   ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
 }
 function drawAd(ctx: Ctx, p: Page, im: Imgs) {
   cover(ctx, im[p.image!], 0, 0, PW, PH);
@@ -476,7 +491,7 @@ export function drawPage(ctx: Ctx, page: Page, num: number, issue: Issue, im: Im
   ctx.fillRect(0, 0, PW, PH);
   const fullBleed = ["cover", "ad", "photo", "feature-opener"].includes(page.type);
   switch (page.type) {
-    case "cover": drawCover(ctx, page, issue, im); break;
+    case "cover": drawCover(ctx, page, issue); break;
     case "ad": drawAd(ctx, page, im); break;
     case "toc": drawToc(ctx, page, im, hot); break;
     case "letter": drawLetter(ctx, page, im); break;
