@@ -42,19 +42,25 @@ const openPages: Page[] = [
   },
 ];
 
-const lockedPages: Page[] = Array.from({ length: 13 }, () => ({
+const lockedPages: Page[] = Array.from({ length: 12 }, () => ({
   type: "body",
   section: "Private edition",
   title: "Reader access required",
   paragraphs: ["Enter the shared password to open the rest of this issue."],
 }));
 
+const backCover: Page = {
+  type: "cover",
+  section: "Back cover",
+  title: "",
+};
+
 export const publicIssue: Issue = {
   id: "1",
   masthead: "JEWELS",
   issueNumber: "The Jewels of India, Issue 01",
   date: "December 2026",
-  pages: [...openPages, ...lockedPages],
+  pages: [...openPages, ...lockedPages, backCover],
 };
 
 export const previewIssue: Issue = {

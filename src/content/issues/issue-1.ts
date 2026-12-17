@@ -188,12 +188,9 @@ export const firstIssue: Issue = {
       end: true,
     },
     {
-      type: "photo",
-      section: "Continue the journey",
-      title: "Keep looking closer",
-      image: "/magazine/dejihor.jpg",
-      caption: "Dejihor, Jammu & Kashmir. Return to The Jewels of India map to explore all 32 regions and 106 pieces.",
-      credit: "Photograph: My Gold Guide",
+      type: "cover",
+      section: "Back cover",
+      title: "",
     },
   ],
 };

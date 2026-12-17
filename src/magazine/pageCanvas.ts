@@ -303,15 +303,18 @@ function drawCover(ctx: Ctx, p: Page, issue: Issue) {
   ctx.strokeStyle = "rgba(224,159,113,0.13)";
   ctx.lineWidth = 5;
   ctx.strokeRect(5, 5, PW - 10, PH - 10);
-  ctx.font = `700 128px ${F.head}`;
-  ctx.fillStyle = WHITE;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  (ctx as unknown as { letterSpacing: string }).letterSpacing = "-4px";
-  ctx.fillText(p.title ?? issue.masthead, PW / 2, PH / 2, PW - 160);
-  (ctx as unknown as { letterSpacing: string }).letterSpacing = "0px";
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
+  const heading = p.title ?? issue.masthead;
+  if (heading) {
+    ctx.font = `700 128px ${F.head}`;
+    ctx.fillStyle = WHITE;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    (ctx as unknown as { letterSpacing: string }).letterSpacing = "-4px";
+    ctx.fillText(heading, PW / 2, PH / 2, PW - 160);
+    (ctx as unknown as { letterSpacing: string }).letterSpacing = "0px";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+  }
 }
 function drawAd(ctx: Ctx, p: Page, im: Imgs) {
   cover(ctx, im[p.image!], 0, 0, PW, PH);

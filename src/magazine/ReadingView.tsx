@@ -19,12 +19,14 @@ function PageBlock({ page, n }: { page: Page; n: number }) {
       </p>
       {page.type === "cover" && (
         <>
-          <h2 className="mt-2 font-display text-4xl">Front cover</h2>
-          <ul className="mt-4 space-y-1">
-            {page.coverLines?.map((c) => (
-              <li key={c.text}><strong>{c.kicker}:</strong> {c.text}</li>
-            ))}
-          </ul>
+          <h2 className="mt-2 font-display text-4xl">{n === 1 ? "Front cover" : "Back cover"}</h2>
+          {page.coverLines?.length ? (
+            <ul className="mt-4 space-y-1">
+              {page.coverLines.map((c) => (
+                <li key={c.text}><strong>{c.kicker}:</strong> {c.text}</li>
+              ))}
+            </ul>
+          ) : null}
         </>
       )}
       {page.type === "ad" && (
