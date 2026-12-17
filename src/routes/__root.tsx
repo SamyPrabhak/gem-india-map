@@ -201,9 +201,7 @@ function Header() {
             <Link
               to="/magazine"
               onClick={() => setMenuOpen(false)}
-              activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
-              inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
-              className="label-gold flex min-h-11 items-center !text-sm font-medium transition !leading-none md:min-h-0"
+              className="label-gold flex min-h-11 items-center !text-[color:var(--navigation-gold)] hover:!text-[color:var(--gold-deep)] !text-sm font-medium transition !leading-none md:min-h-0"
             >
               Yearbook
             </Link>
@@ -217,9 +215,7 @@ function Header() {
           <Link
             to="/directory"
             onClick={() => setMenuOpen(false)}
-            activeProps={{ className: "!text-[color:var(--gold)] hover:!text-[color:var(--gold-deep)]" }}
-            inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
-            className="label-gold flex min-h-11 items-center !text-sm font-medium transition !leading-none md:min-h-0"
+            className="label-gold flex min-h-11 items-center !text-[color:var(--navigation-gold)] hover:!text-[color:var(--gold-deep)] !text-sm font-medium transition !leading-none md:min-h-0"
           >
             Directory
           </Link>
