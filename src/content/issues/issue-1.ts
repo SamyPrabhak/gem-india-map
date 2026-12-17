@@ -176,7 +176,7 @@ export const firstIssue: Issue = {
       type: "column",
       section: "Closing essay",
       title: "An inheritance you can wear",
-      byline: "Yearbook",
+      byline: "2026",
       paragraphs: [
         "To inherit jewellery is to inherit more than gold or stone. It is to receive a shape chosen by other hands, a way of dressing, a memory of ceremony, and a small lesson in what a family or community considered beautiful.",
         "Not every piece in this record comes with a complete history. Some descriptions are brief. Some photographs show only one angle. The work of looking carefully is also the work of noticing what remains to be learned.",

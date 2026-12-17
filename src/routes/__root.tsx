@@ -205,7 +205,7 @@ function Header() {
               inactiveProps={{ className: "!text-[color:var(--gold-deep)] hover:!text-[color:var(--ink)]" }}
               className="label-gold flex min-h-11 items-center !text-sm font-medium transition !leading-none md:min-h-0"
             >
-              Yearbook
+              2026
             </Link>
             <div className="relative -mt-5 self-end md:-mt-1">
               <span className="new-badge">New</span>
