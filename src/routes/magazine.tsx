@@ -286,7 +286,7 @@ function MagazineReader() {
       <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 sm:p-4">
         <div className="pointer-events-auto min-w-0">
           <Link to="/" className="font-display text-xl leading-none tracking-tight transition hover:text-primary sm:text-2xl">JEWELS</Link>
-          <p className="mt-1 hidden font-sans text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:block">Issue 01 · December 2026</p>
+          <p className="mt-1 hidden font-sans text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:block">2026</p>
         </div>
         <div className="pointer-events-auto flex shrink-0 items-center gap-0.5 rounded-full border border-border bg-card/75 p-1 shadow-float backdrop-blur-md">
           <Button variant="ghost" className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 font-sans text-sm hover:bg-foreground/10 sm:px-3" onClick={() => setToc(true)}>
