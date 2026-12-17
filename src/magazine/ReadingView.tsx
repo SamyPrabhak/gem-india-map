@@ -81,7 +81,7 @@ export function ReadingView({ issue, onClose }: { issue: Issue; onClose: () => v
     <div role="dialog" aria-modal="true" aria-label="Reading mode" className="fixed inset-0 z-50 overflow-y-auto bg-background text-foreground">
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-background/95 px-6 py-3 backdrop-blur">
         <span className="font-display text-xl tracking-tight">{issue.masthead} <span className="font-sans text-sm text-muted-foreground">{issue.issueNumber} · {issue.date}</span></span>
-        <button onClick={onClose} className="rounded-full bg-primary px-4 py-1.5 font-sans text-sm text-primary-foreground">Back to magazine</button>
+        <button onClick={onClose} className="rounded-full bg-primary px-4 py-1.5 font-sans text-sm text-primary-foreground">Back to yearbook</button>
       </div>
       <article className="mx-auto max-w-2xl px-6 pb-24 font-serif">
         {issue.pages.map((p, i) => (

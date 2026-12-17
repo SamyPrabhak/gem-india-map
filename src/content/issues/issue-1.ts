@@ -37,7 +37,7 @@ export const firstIssue: Issue = {
       byline: "A note from The Jewels of India",
       paragraphs: [
         "A piece of jewellery can be small enough to hold between two fingers and still carry an entire landscape. Its shape remembers a flower, a bird, a crescent moon, or a seed. Its weight tells us where it rests on the body. Its stones and links reveal how hands once chose to make beautiful things last.",
-        "This magazine grows from the same conviction as The Jewels of India map: every region has a visual language worth meeting on its own terms. We are not collecting ornaments as isolated luxury objects. We are looking at the relationships they hold with dress, ceremony, family, belief, and place.",
+        "This yearbook grows from the same conviction as The Jewels of India map: every region has a visual language worth meeting on its own terms. We are not collecting ornaments as isolated luxury objects. We are looking at the relationships they hold with dress, ceremony, family, belief, and place.",
         "The first issue moves through five forms. Rajasthan's Borla gathers kundan, pearls, and Meenakari into a sphere. Punjab's ChandBali turns a crescent into a play of drops and light. Tamil Nadu's Jadanagam follows the braid. Kerala's Mullamottu mala preserves the moment before a jasmine bud opens. Karnataka's Gandaberunda gives a mythical guardian a wearable form.",
         "Read slowly. Turn the pages as you would a favourite annual. Then return to the map, where these pieces sit among many others, each with its own region and story. This is a living record, and it begins with attention.",
       ],
@@ -176,11 +176,11 @@ export const firstIssue: Issue = {
       type: "column",
       section: "Closing essay",
       title: "An inheritance you can wear",
-      byline: "The Living Magazine",
+      byline: "Yearbook",
       paragraphs: [
         "To inherit jewellery is to inherit more than gold or stone. It is to receive a shape chosen by other hands, a way of dressing, a memory of ceremony, and a small lesson in what a family or community considered beautiful.",
         "Not every piece in this record comes with a complete history. Some descriptions are brief. Some photographs show only one angle. The work of looking carefully is also the work of noticing what remains to be learned.",
-        "That is why this magazine belongs beside the map rather than apart from it. The map gives each ornament a place. The magazine gives a few of them time. Together, they make room for both breadth and attention.",
+        "That is why this yearbook belongs beside the map rather than apart from it. The map gives each ornament a place. The yearbook gives a few of them time. Together, they make room for both breadth and attention.",
         "Keep looking closer. Ask where a form came from, what it means, and how it sits on the body. The record grows every time a detail becomes visible to someone new.",
       ],
       dropCap: true,

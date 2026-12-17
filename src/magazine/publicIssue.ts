@@ -32,7 +32,7 @@ const openPages: Page[] = [
     byline: "A note from The Jewels of India",
     paragraphs: [
       "A piece of jewellery can be small enough to hold between two fingers and still carry an entire landscape. Its shape remembers a flower, a bird, a crescent moon, or a seed. Its weight tells us where it rests on the body. Its stones and links reveal how hands once chose to make beautiful things last.",
-      "This magazine grows from the same conviction as The Jewels of India map: every region has a visual language worth meeting on its own terms. We are not collecting ornaments as isolated luxury objects. We are looking at the relationships they hold with dress, ceremony, family, belief, and place.",
+      "This yearbook grows from the same conviction as The Jewels of India map: every region has a visual language worth meeting on its own terms. We are not collecting ornaments as isolated luxury objects. We are looking at the relationships they hold with dress, ceremony, family, belief, and place.",
       "The first issue moves through five forms. Rajasthan's Borla gathers kundan, pearls, and Meenakari into a sphere. Punjab's ChandBali turns a crescent into a play of drops and light. Tamil Nadu's Jadanagam follows the braid. Kerala's Mullamottu mala preserves the moment before a jasmine bud opens. Karnataka's Gandaberunda gives a mythical guardian a wearable form.",
       "Read slowly. Turn the pages as you would a favourite annual. Then return to the map, where these pieces sit among many others, each with its own region and story. This is a living record, and it begins with attention.",
     ],

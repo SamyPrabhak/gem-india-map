@@ -25,8 +25,8 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 
 const MagazineScene = lazy(() => import("@/magazine/MagazineScene").then((module) => ({ default: module.MagazineScene })));
-const title = "The Living Magazine | The Jewels of India";
-const description = "Turn the pages of The Living Magazine, a three-dimensional editorial journey through India's regional jewellery traditions.";
+const title = "Yearbook | The Jewels of India";
+const description = "Turn the pages of the Yearbook, a three-dimensional editorial journey through India's regional jewellery traditions.";
 
 export const Route = createFileRoute("/magazine")({
   ssr: false,
@@ -268,7 +268,7 @@ function MagazineReader() {
 
   return (
     <main className="magazine-shell fixed inset-0 overflow-hidden bg-background text-foreground" data-scene-ready={ready ? "" : undefined}>
-      <h1 className="sr-only">The Living Magazine, The Jewels of India, Issue 01</h1>
+      <h1 className="sr-only">Yearbook, The Jewels of India, Issue 01</h1>
       <div className="absolute inset-0 touch-none">
         <Suspense fallback={<div className="flex h-full items-center justify-center font-sans text-sm text-muted-foreground">Opening the issue</div>}>
           <MagazineScene
@@ -311,7 +311,7 @@ function MagazineReader() {
       )}
 
       {thumbs && (
-        <nav aria-label="Magazine spreads" className="absolute inset-x-0 bottom-20 flex justify-center px-4">
+        <nav aria-label="Yearbook spreads" className="absolute inset-x-0 bottom-20 flex justify-center px-4">
           <div className="flex max-w-full gap-2 overflow-x-auto rounded-xl border border-border bg-card/85 p-2 shadow-float backdrop-blur-md">
             {spreads.map((spread, index) => (
               <Button variant="ghost"

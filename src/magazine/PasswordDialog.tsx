@@ -53,13 +53,13 @@ export function PasswordDialog({ onClose, onUnlock }: { onClose: () => void; onU
           <X className="h-5 w-5" />
         </button>
         <KeyRound className="h-7 w-7 text-primary" aria-hidden="true" />
-        <p className="mt-5 font-sans text-[11px] uppercase tracking-[0.25em] text-primary">The Living Magazine</p>
+        <p className="mt-5 font-sans text-[11px] uppercase tracking-[0.25em] text-primary">Yearbook</p>
         <h2 id="magazine-password-title" className="mt-2 font-display text-4xl leading-tight">A private reading room</h2>
         <p className="mt-4 font-serif text-lg leading-relaxed text-muted-foreground">
           The cover and opening pages are yours to browse. Enter the shared password to turn through the full issue.
         </p>
         <form className="mt-6" onSubmit={submit}>
-          <label htmlFor="magazine-password" className="font-sans text-sm font-medium">Magazine password</label>
+          <label htmlFor="magazine-password" className="font-sans text-sm font-medium">Yearbook password</label>
           <input
             ref={inputRef}
             id="magazine-password"
