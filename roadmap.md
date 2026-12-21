@@ -13,3 +13,4 @@
 - [x] Verify magazine layouts, navigation, and password access
 
 - [x] Move the New sparkle to Magazine only and remove the Lookbook page
+- [ ] Restore the Yearbook page when requested
