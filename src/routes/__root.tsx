@@ -197,13 +197,21 @@ function Header() {
           aria-label="Main navigation"
           className={`${menuOpen ? "flex" : "hidden"} col-span-2 mt-2 flex-col items-end gap-1 border-t border-[color:var(--gold-border)]/45 px-2 pb-1 pt-2 text-right md:mt-0 md:flex md:shrink-0 md:flex-row md:items-baseline md:gap-4 md:border-0 md:p-0`}
         >
-          <Link
-            to="/directory"
-            onClick={() => setMenuOpen(false)}
-            className="label-gold flex min-h-11 items-center !text-[color:var(--navigation-gold)] hover:!text-[color:var(--gold-deep)] !text-sm font-medium transition !leading-none md:min-h-0"
-          >
-            Directory
-          </Link>
+          <div className="flex min-h-11 flex-col items-end gap-0 md:min-h-0">
+            <Link
+              to="/directory"
+              onClick={() => setMenuOpen(false)}
+              className="label-gold flex min-h-11 items-center !text-[color:var(--navigation-gold)] hover:!text-[color:var(--gold-deep)] !text-sm font-medium transition !leading-none md:min-h-0"
+            >
+              Directory
+            </Link>
+            <div className="relative -mt-5 self-end md:-mt-1">
+              <span className="new-badge">New</span>
+              <span className="badge-sparkle sparkle-1">✦</span>
+              <span className="badge-sparkle sparkle-2">✦</span>
+              <span className="badge-sparkle sparkle-3">✦</span>
+            </div>
+          </div>
         </nav>
       </div>
     </header>
