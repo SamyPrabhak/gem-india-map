@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { toRegionSlug } from "@/lib/regionSlug";
-import { X, ArrowLeft, Gem } from "lucide-react";
+import { X, ArrowLeft } from "lucide-react";
 import type { JewelryInfo } from "@/data/jewelry";
 import { StateImageCarousel } from "@/components/StateImageCarousel";
 import { StateSummary } from "@/components/StateSummary";
@@ -182,23 +182,6 @@ export function RegionPopup({ info, onClose }: Props) {
 
 
 
-          {/* Fun Facts */}
-          <section className="mt-8">
-            <h3 className="font-serif text-xl text-[color:var(--ink)] sm:text-2xl">Fun Facts</h3>
-            <ul className="mt-4 flex flex-col gap-2">
-              {info.funFacts.map((f, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-3 rounded-xl border border-[color:var(--gold-border)] bg-[color:var(--ivory-deep)] px-4 py-3 text-sm text-[color:var(--text-secondary)]"
-                >
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[color:var(--gold)]/25">
-                    <Gem className="h-3.5 w-3.5 text-[color:var(--gold-deep)]" />
-                  </span>
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
         </div>
 
         {/* Footer actions */}
