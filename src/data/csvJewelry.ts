@@ -674,8 +674,8 @@ export const csvRegions: CsvRegion[] = [
         {
           "name": "Gejje Addige",
           "description": "\"Gejje\" means small bells or beads, and \"Addige\" means hanging or necklace in Kannada. It is made of small metallic bells or gold balls strung together.",
-          "imageUrl": "https://shop.swarna.com/wp-content/uploads/2023/01/NG6522_1.jpg",
-          "source": "https://shop.swarna.com/product/ng6522/?srsltid=AfmBOop6ijIGsEcy0MX0bIxOTsknQLvNUoYTNx8hl7V2MGyH55VLN2i8&__cf_chl_tk=FCwDR_VlDZUBMbLxo.HqO7h59ibnpRiAqPSYJCTJmY4-1788976786-1.0.1.1-ZicjRiD0MfeWZuuvD7rT_li8xkQKcRA4uh5uyFWv4V8"
+          "imageUrl": "https://www.shop.swarna.com/api/storefront/media/a32017d1-cb4b-4f65-857a-acf889171e62%2F1797339237999-b2fe30fb-d9e4-4132-92c7-910af1c2e3fe-NG6522_1.jpg?org=a32017d1-cb4b-4f65-857a-acf889171e62&w=1280",
+          "source": "https://www.shop.swarna.com/api/storefront/media/a32017d1-cb4b-4f65-857a-acf889171e62%2F1797339237999-b2fe30fb-d9e4-4132-92c7-910af1c2e3fe-NG6522_1.jpg?org=a32017d1-cb4b-4f65-857a-acf889171e62&w=1280"
         },
         {
           "name": "Giliola Sara (Necklace)",
