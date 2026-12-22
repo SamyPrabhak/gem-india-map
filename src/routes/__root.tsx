@@ -6,7 +6,7 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-[calc(100vh-140px)] flex-col items-center justify-center px-4 py-12 text-center">
+    <main id="main-content" tabIndex={-1} className="flex min-h-[calc(100dvh-140px)] flex-col items-center justify-center px-4 py-12 text-center">
       <div className="relative flex flex-col items-center">
         {/* Diamond with shimmer, matching the splash animation */}
         <div className="relative h-24 w-24 sm:h-28 sm:w-28">
@@ -110,7 +110,7 @@ function NotFoundComponent() {
           80%, 100% { opacity: 0; transform: scale(0.3) rotate(135deg); }
         }
       `}</style>
-    </div>
+    </main>
   );
 }
 
@@ -179,7 +179,7 @@ function Header() {
           onClick={() => setMenuOpen(false)}
           className="min-w-0 font-display text-xl font-semibold leading-tight text-[color:var(--ink)] sm:whitespace-nowrap sm:text-2xl md:text-3xl"
         >
-          The Jewels of <span className="text-[color:var(--gold)]">India</span>
+          The Jewels of <span className="text-[color:var(--gold-text)]">India</span>
         </Link>
         <button
           ref={menuButton}
@@ -207,9 +207,9 @@ function Header() {
             </Link>
             <div className="relative -mt-5 self-end md:-mt-1">
               <span className="new-badge">New</span>
-              <span className="badge-sparkle sparkle-1">✦</span>
-              <span className="badge-sparkle sparkle-2">✦</span>
-              <span className="badge-sparkle sparkle-3">✦</span>
+              <span aria-hidden="true" className="badge-sparkle sparkle-1">✦</span>
+              <span aria-hidden="true" className="badge-sparkle sparkle-2">✦</span>
+              <span aria-hidden="true" className="badge-sparkle sparkle-3">✦</span>
             </div>
           </div>
         </nav>
@@ -225,6 +225,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only z-[3000] rounded-sm bg-[color:var(--ink)] px-4 py-3 font-sans text-sm text-[color:var(--ivory)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to main content
+        </a>
         <Header />
         {children}
         <footer className="border-t border-[color:var(--gold-border)] px-4 py-6 text-center text-xs text-[color:var(--text-muted)]">

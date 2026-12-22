@@ -61,8 +61,14 @@ function FlyToRegion({
     const layer = L.geoJSON(feature);
     const b = layer.getBounds();
     if (b.isValid()) {
-      map.flyToBounds(b, { padding: [40, 40], maxZoom: 8, duration: 0.9 });
-      const t = setTimeout(onDone, 950);
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      map.flyToBounds(b, {
+        padding: [40, 40],
+        maxZoom: 8,
+        animate: !reduceMotion,
+        duration: reduceMotion ? 0 : 0.9,
+      });
+      const t = setTimeout(onDone, reduceMotion ? 0 : 950);
       return () => clearTimeout(t);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -149,8 +155,9 @@ export function IndiaMap({ activeGroup, onSelect, onGroupChange }: Props) {
   return (
     <div
       className="relative h-[55vh] min-h-[360px] w-full overflow-hidden bg-[color:var(--ivory)] sm:h-[65vh] sm:min-h-[480px] md:h-[70vh] md:min-h-[540px]"
-      role="img"
+      role="region"
       aria-label="Interactive map of India showing regional jewelry traditions"
+      aria-describedby="map-instructions"
     >
       <MapContainer
         center={[22.5, 80]}
@@ -190,7 +197,17 @@ export function IndiaMap({ activeGroup, onSelect, onGroupChange }: Props) {
               key={name}
               position={pos}
               icon={diamondIcon}
-              eventHandlers={{ click: () => onSelect(name) }}
+              title={`Explore ${info.name}`}
+              alt={`Explore ${info.name}`}
+              eventHandlers={{
+                click: () => onSelect(name),
+                keydown: (event) => {
+                  if (event.originalEvent.key === "Enter" || event.originalEvent.key === " ") {
+                    event.originalEvent.preventDefault();
+                    onSelect(name);
+                  }
+                },
+              }}
             >
               <Tooltip direction="top" className="india-tooltip">
                 {info.name}

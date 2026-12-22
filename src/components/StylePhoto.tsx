@@ -19,7 +19,7 @@ export function StylePhoto({ name, region, imageUrl, onOpen }: Props) {
 
   if (!imageUrl || failedUrl === imageUrl) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-[color:var(--ivory-deep)] text-center font-serif text-sm italic text-[color:var(--gold)]">
+      <div className="flex h-full w-full items-center justify-center bg-[color:var(--ivory-deep)] text-center font-serif text-sm italic text-[color:var(--gold-text)]">
         Image coming soon
       </div>
     );
@@ -44,7 +44,7 @@ export function StylePhoto({ name, region, imageUrl, onOpen }: Props) {
         />
       </Button>
       <span className="pointer-events-none absolute bottom-1.5 right-2 rounded bg-[color:var(--ink)]/70 px-1.5 py-0.5 text-[11px] leading-none text-[color:var(--gold)]">
-        Tap to enlarge
+        Enlarge photo
       </span>
     </>
   );

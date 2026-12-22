@@ -43,7 +43,7 @@ function BrandLogo({ name, website, logo }: { name: string; website: string; log
       ) : (
         <img
           src={logo ?? `https://www.google.com/s2/favicons?domain=${website.split("/")[0]}&sz=128`}
-          alt={`${name} logo`}
+          alt=""
           loading="lazy"
           className="h-full w-full object-contain p-1"
           onError={() => setFailed(true)}
@@ -95,9 +95,10 @@ function BrandScroll({ brand }: { brand: (typeof brands)[number] }) {
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={open ? undefined : -1}
-              className="mt-5 inline-flex items-center gap-1.5 font-serif text-sm text-[color:var(--gold-deep)] hover:text-[color:var(--gold)]"
+              className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-serif text-sm text-[color:var(--gold-deep)] hover:text-[color:var(--gold-text)]"
             >
-              Visit website <ArrowUpRight className="h-4 w-4" />
+              Visit website <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>
@@ -109,7 +110,7 @@ function BrandScroll({ brand }: { brand: (typeof brands)[number] }) {
           aria-controls={contentId}
           aria-label={`${open ? "Close" : "Open"} ${brand.name} scroll`}
           onClick={() => setOpen((current) => !current)}
-          className="brand-scroll-toggle h-auto w-auto rounded-full"
+          className="brand-scroll-toggle h-auto min-h-11 w-auto min-w-11 rounded-full"
         >
             <span className="brand-scroll-tassel-icon" aria-hidden="true">
               <svg viewBox="0 0 24 44" fill="none">
@@ -141,10 +142,12 @@ function DirectoryPage() {
   });
   return (
     <main
-      className="min-h-screen"
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-dvh"
       style={{ color: "var(--ink)" }}
     >
-      <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-10 sm:px-5 sm:py-14">
+      <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 py-10 sm:px-5 sm:py-14">
         {/* Header */}
         <section className="flex flex-col items-center text-center">
           <h1 className="font-display text-4xl leading-tight text-[color:var(--ink)] sm:text-6xl md:text-7xl">
@@ -160,7 +163,7 @@ function DirectoryPage() {
             diaspora.
           </p>
           <div className="relative mt-8 w-full max-w-xl">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--gold)]" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--gold)]" />
             <input
               type="search"
               value={query}
@@ -192,8 +195,12 @@ function DirectoryPage() {
           </div>
         </section>
 
+        <p className="sr-only" role="status" aria-live="polite">
+          {results.length} {results.length === 1 ? "brand" : "brands"} found
+        </p>
+
         {results.length > 0 ? (
-          <section className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-16 pb-14 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
+          <section aria-label="Brand results" className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-16 pb-14 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
             {results.map((brand) => <BrandScroll key={brand.name} brand={brand} />)}
           </section>
         ) : (

@@ -9,6 +9,11 @@ export function SplashScreen({ onComplete, minDuration = 2400 }: Props) {
   const [phase, setPhase] = useState<"enter" | "settle" | "exit" | "done">("enter");
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPhase("done");
+      onComplete?.();
+      return;
+    }
     const settleTimer = setTimeout(() => setPhase("settle"), 500);
     const exitTimer = setTimeout(() => setPhase("exit"), minDuration - 600);
     const doneTimer = setTimeout(() => {
@@ -114,7 +119,7 @@ export function SplashScreen({ onComplete, minDuration = 2400 }: Props) {
 
         {/* Title */}
         <h2 className="mt-6 font-display text-4xl leading-tight text-[color:var(--ink)] sm:text-5xl md:text-6xl">
-          The Jewels of <span className="text-[color:var(--gold)]">India</span>
+          The Jewels of <span className="text-[color:var(--gold-text)]">India</span>
         </h2>
         <p className="label-gold mt-3">
           An Interactive Jewelry Map

@@ -28,7 +28,7 @@ export function JewelryPieceDetails({ stateName }: Props) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[color:var(--ivory-deep)]/60 font-serif text-sm italic text-[color:var(--gold)]">
+          <div className="flex h-full w-full items-center justify-center bg-[color:var(--ivory-deep)]/60 font-serif text-sm italic text-[color:var(--gold-text)]">
             Image coming soon
           </div>
         )}
@@ -47,7 +47,7 @@ export function JewelryPieceDetails({ stateName }: Props) {
           href={piece.source}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-block break-all text-[11px] text-[color:var(--ink)]/50 underline hover:text-[color:var(--gold-deep)]"
+          className="mt-3 inline-block break-all text-[11px] text-[color:var(--text-muted)] underline hover:text-[color:var(--gold-deep)]"
         >
           Source
         </a>

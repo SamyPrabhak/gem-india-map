@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { ImageOff, Loader2, X } from "lucide-react";
 import {
   Carousel,
@@ -93,6 +94,7 @@ export function StateImageCarousel({ query }: Props) {
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [api, setApi] = useState<CarouselApi | null>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!api) return;
@@ -105,13 +107,6 @@ export function StateImageCarousel({ query }: Props) {
       api.off("reInit", onSelect);
     };
   }, [api]);
-
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setLightbox(null);
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [lightbox]);
 
   useEffect(() => {
     let cancelled = false;
@@ -132,22 +127,23 @@ export function StateImageCarousel({ query }: Props) {
   if (error || (images && images.length === 0)) {
     return (
       <div className="flex h-40 items-center justify-center gap-2 rounded-xl border border-[color:var(--gold-border)] bg-[color:var(--ivory-deep)]/60 text-sm text-[color:var(--text-muted)] sm:h-52">
-        <ImageOff className="h-4 w-4" /> No images available
+        <ImageOff className="h-4 w-4" aria-hidden="true" /> No images available
       </div>
     );
   }
 
   if (!images) {
     return (
-      <div className="flex h-40 items-center justify-center rounded-xl border border-[color:var(--gold-border)] bg-[color:var(--ivory-deep)]/60 text-[color:var(--text-muted)] sm:h-52">
-        <Loader2 className="h-5 w-5 animate-spin" />
+      <div role="status" className="flex h-40 items-center justify-center rounded-xl border border-[color:var(--gold-border)] bg-[color:var(--ivory-deep)]/60 text-[color:var(--text-muted)] sm:h-52">
+        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+        <span className="sr-only">Loading photos of {query}</span>
       </div>
     );
   }
 
   return (
     <>
-      <Carousel opts={{ loop: true }} setApi={setApi} className="w-full">
+      <Carousel opts={{ loop: true }} setApi={setApi} className="w-full" aria-label={`${query} photos`}>
         <CarouselContent>
           {images.map((src, i) => (
             <CarouselItem key={src}>
@@ -172,57 +168,82 @@ export function StateImageCarousel({ query }: Props) {
         </CarouselContent>
         {images.length > 1 && (
           <>
-            <CarouselPrevious className="left-2 h-8 w-8 border-transparent bg-[color:var(--gold)] text-[color:var(--ink)] hover:bg-[color:var(--gold-deep)] hover:text-[color:var(--ivory)]" />
-            <CarouselNext className="right-2 h-8 w-8 border-transparent bg-[color:var(--gold)] text-[color:var(--ink)] hover:bg-[color:var(--gold-deep)] hover:text-[color:var(--ivory)]" />
+            <CarouselPrevious className="left-2 h-11 w-11 border-transparent bg-[color:var(--gold)] text-[color:var(--ink)] hover:bg-[color:var(--gold-deep)] hover:text-[color:var(--ivory)]" />
+            <CarouselNext className="right-2 h-11 w-11 border-transparent bg-[color:var(--gold)] text-[color:var(--ink)] hover:bg-[color:var(--gold-deep)] hover:text-[color:var(--ivory)]" />
           </>
         )}
       </Carousel>
       {images.length > 1 && (
-        <div className="mt-3 flex items-center justify-center gap-2" role="tablist" aria-label={`${query} photo pagination`}>
+        <div className="mt-1 flex items-center justify-center" role="group" aria-label={`${query} photo pagination`}>
           {images.map((_, i) => {
             const active = i === selectedIndex;
             return (
               <button
                 key={i}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 aria-label={`Go to photo ${i + 1}`}
                 onClick={() => api?.scrollTo(i)}
-                className={`h-2 rounded-full transition-all ${
-                  active
-                    ? "w-6 bg-[color:var(--gold-deep)]"
-                    : "w-2 bg-[color:var(--gold)]/40 hover:bg-[color:var(--gold)]/70"
-                }`}
-              />
+                className="flex h-11 w-11 items-center justify-center rounded-full"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-2 rounded-full transition-all ${
+                    active
+                      ? "w-6 bg-[color:var(--gold-deep)]"
+                      : "w-2 bg-[color:var(--gold-deep)]/60 hover:bg-[color:var(--gold-deep)]"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>
       )}
 
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-[1100] flex items-center justify-center bg-[color:var(--ink)]/85 p-4 backdrop-blur-sm"
-          onClick={() => setLightbox(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            type="button"
-            onClick={() => setLightbox(null)}
-            className="absolute right-4 top-4 rounded-full bg-[color:var(--gold)] p-2 text-[color:var(--ink)] shadow transition hover:bg-[color:var(--gold-deep)] hover:text-[color:var(--ivory)]"
-            aria-label="Close"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <img
-            src={lightbox}
-            alt={query}
-            className="max-h-[92vh] max-w-[95vw] rounded-lg object-contain shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
+      <Dialog.Root
+        open={lightbox !== null}
+        onOpenChange={(open) => {
+          if (!open) setLightbox(null);
+        }}
+      >
+        {lightbox ? (
+          <Dialog.Portal>
+            <Dialog.Overlay className="fixed inset-0 z-[1100] bg-[color:var(--ink)]/85 backdrop-blur-sm" />
+            <Dialog.Content
+              className="fixed inset-0 z-[1101] flex items-center justify-center p-4"
+              onOpenAutoFocus={() => {
+                returnFocusRef.current = document.activeElement as HTMLElement | null;
+              }}
+              onCloseAutoFocus={(event) => {
+                const target = returnFocusRef.current;
+                if (target?.isConnected) {
+                  event.preventDefault();
+                  target.focus();
+                }
+              }}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) setLightbox(null);
+              }}
+            >
+              <Dialog.Title className="sr-only">Enlarged photo of {query}</Dialog.Title>
+              <Dialog.Description className="sr-only">
+                Press Escape or use the close button to return to the region details.
+              </Dialog.Description>
+              <Dialog.Close
+                className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-[color:var(--gold)] text-[color:var(--ink)] shadow transition hover:bg-[color:var(--gold-deep)] hover:text-[color:var(--ivory)]"
+                aria-label="Close enlarged photo"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </Dialog.Close>
+              <img
+                src={lightbox}
+                alt={query}
+                className="max-h-[92vh] max-w-[95vw] rounded-lg object-contain shadow-2xl"
+              />
+            </Dialog.Content>
+          </Dialog.Portal>
+        ) : null}
+      </Dialog.Root>
     </>
   );
 }

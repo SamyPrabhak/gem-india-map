@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "@tanstack/react-router";
 import { toRegionSlug } from "@/lib/regionSlug";
 import { X, ArrowLeft } from "lucide-react";
@@ -20,20 +21,7 @@ interface Props {
 
 export function RegionPopup({ info, onClose }: Props) {
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
-  useEffect(() => {
-    if (!info) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      if (lightbox) setLightbox(null);
-      else onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [info, onClose, lightbox]);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   if (!info) return null;
 
@@ -44,43 +32,65 @@ export function RegionPopup({ info, onClose }: Props) {
 
 
   return (
-    <div
-      className="fixed inset-0 z-[1000] flex items-stretch justify-center bg-[color:var(--ink)]/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-      onClick={onClose}
+    <Dialog.Root
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
     >
-      <div
-        className="relative flex max-h-dvh w-full max-w-2xl flex-col overflow-hidden rounded-none border border-[color:var(--gold-border)] bg-[color:var(--ivory)] shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-[1000] bg-[color:var(--ink)]/40 backdrop-blur-sm" />
+        <Dialog.Content
+          className="fixed inset-0 z-[1001] flex h-dvh w-full max-w-2xl flex-col overflow-hidden border border-[color:var(--gold-border)] bg-[color:var(--ivory)] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:h-auto sm:max-h-[90dvh] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl"
+          onOpenAutoFocus={() => {
+            returnFocusRef.current = document.activeElement as HTMLElement | null;
+          }}
+          onCloseAutoFocus={(event) => {
+            const target = returnFocusRef.current;
+            if (target?.isConnected) {
+              event.preventDefault();
+              target.focus();
+            }
+          }}
+          onEscapeKeyDown={(event) => {
+            if (lightbox) event.preventDefault();
+          }}
+          onInteractOutside={(event) => {
+            if (lightbox) event.preventDefault();
+          }}
+        >
         {/* Header */}
         <div className="sticky top-0 z-10 grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-[color:var(--gold-border)] bg-[color:var(--ivory)] px-4 py-4 sm:px-8 sm:py-6">
           <div className="min-w-0">
             <p className="label-gold">
               {groupLabel}
             </p>
-            <h1 className="mt-1 break-words font-display text-3xl leading-tight text-[color:var(--ink)] sm:text-5xl md:text-6xl">
-              {info.name}
-            </h1>
-            <p className="mt-1 text-sm text-[color:var(--text-muted)] sm:text-base">
-              Capital: <span className="text-[color:var(--text-secondary)]">{info.capital}</span>
-            </p>
+            <Dialog.Title asChild>
+              <h1 className="mt-1 break-words font-display text-3xl leading-tight text-[color:var(--ink)] sm:text-5xl md:text-6xl">
+                {info.name}
+              </h1>
+            </Dialog.Title>
+            <Dialog.Description asChild>
+              <p className="mt-1 text-sm text-[color:var(--text-muted)] sm:text-base">
+                Capital: <span className="text-[color:var(--text-secondary)]">{info.capital}</span>
+              </p>
+            </Dialog.Description>
           </div>
-          <button
-            onClick={onClose}
-            className="shrink-0 rounded-full p-2 text-[color:var(--ink)]/60 transition hover:bg-[color:var(--gold)]/10 hover:text-[color:var(--ink)]"
+          <Dialog.Close
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[color:var(--text-muted)] transition hover:bg-[color:var(--gold)]/10 hover:text-[color:var(--ink)]"
             aria-label="Close"
           >
-            <X className="h-5 w-5" />
-          </button>
+            <X className="h-5 w-5" aria-hidden="true" />
+          </Dialog.Close>
         </div>
 
         {/* Body */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 sm:px-8 sm:py-8">
           {/* About */}
           <section className="mt-2">
-            <h3 className="label-gold">
+            <h2 className="label-gold">
               About the {info.group === "island" ? "Region" : groupLabel}
-            </h3>
+            </h2>
             <div className="mt-4">
               <StateImageCarousel query={info.name} />
             </div>
@@ -99,9 +109,9 @@ export function RegionPopup({ info, onClose }: Props) {
 
           {/* Famous Jewellery Styles */}
           <section className="mt-8">
-            <h3 className="font-serif text-xl text-[color:var(--ink)] sm:text-2xl">
+            <h2 className="font-serif text-xl text-[color:var(--ink)] sm:text-2xl">
               Famous Jewellery Styles
-            </h3>
+            </h2>
             <div className="mt-4 flex flex-col gap-3">
               {csv
                 ? getPopupPieces(csv).map((p) => (
@@ -109,16 +119,16 @@ export function RegionPopup({ info, onClose }: Props) {
                       key={p.name}
                       className="rounded-xl border border-[color:var(--gold-border)] bg-[color:var(--ivory-deep)] p-4 shadow-sm transition hover:border-[color:var(--gold)] hover:shadow-md sm:p-5"
                     >
-                      <h4 className="min-w-0 break-words font-serif text-2xl leading-tight text-[color:var(--ink)] sm:text-3xl">
+                      <h3 className="min-w-0 break-words font-serif text-2xl leading-tight text-[color:var(--ink)] sm:text-3xl">
                         {p.name}
-                      </h4>
+                      </h3>
                       <figure className="mt-3">
                         <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-xl border border-[color:var(--gold-border)]">
                           <StylePhoto name={p.name} region={info.name} imageUrl={p.imageUrl} onOpen={setLightbox} />
                         </div>
 
                         {p.source ? (
-                          <figcaption className="mt-2 text-center text-[11px] text-[color:var(--ink)]/50">
+                          <figcaption className="mt-2 text-center text-[11px] text-[color:var(--text-muted)]">
                             Source:{" "}
                             {/^https?:\/\//i.test(p.source) ? (
                               <a
@@ -148,9 +158,9 @@ export function RegionPopup({ info, onClose }: Props) {
                 >
                   <div className="flex items-start gap-3 sm:gap-4">
                     <div className="min-w-0 flex-1">
-                      <h4 className="break-words font-serif text-2xl leading-tight text-[color:var(--ink)] sm:text-3xl">
+                      <h3 className="break-words font-serif text-2xl leading-tight text-[color:var(--ink)] sm:text-3xl">
                         {s.name}
-                      </h4>
+                      </h3>
                       <p className="text-xs italic text-[color:var(--gold-deep)] sm:text-sm">
                         {s.tagline}
                       </p>
@@ -173,7 +183,7 @@ export function RegionPopup({ info, onClose }: Props) {
                 to="/state/$slug"
                 params={{ slug: toRegionSlug(info.name) }}
                 onClick={onClose}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[color:var(--gold)] px-5 py-2.5 font-sans text-sm font-medium text-[color:var(--gold-deep)] transition hover:bg-[color:var(--gold)] hover:text-[color:var(--ink)]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[color:var(--gold)] px-5 py-2.5 font-sans text-sm font-medium text-[color:var(--gold-deep)] transition hover:bg-[color:var(--gold)] hover:text-[color:var(--ink)]"
               >
                 View More
               </Link>
@@ -188,18 +198,19 @@ export function RegionPopup({ info, onClose }: Props) {
         <div className="sticky bottom-0 z-10 flex shrink-0 flex-col-reverse gap-3 border-t border-[color:var(--gold-border)] bg-[color:var(--ivory)] px-4 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-8">
           <button
             onClick={onClose}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--gold)] px-5 py-3 font-sans text-sm font-medium text-[color:var(--ink)] shadow transition hover:bg-[color:var(--gold-deep)] hover:text-[color:var(--ivory)]"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[color:var(--gold)] px-5 py-3 font-sans text-sm font-medium text-[color:var(--ink)] shadow transition hover:bg-[color:var(--gold-deep)] hover:text-[color:var(--ivory)]"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to Map
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to Map
           </button>
         </div>
-      </div>
+        </Dialog.Content>
+      </Dialog.Portal>
       <ImageLightbox
         src={lightbox?.src ?? null}
         alt={lightbox?.alt ?? info.name}
         onClose={() => setLightbox(null)}
       />
-    </div>
+    </Dialog.Root>
   );
 }
 

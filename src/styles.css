@@ -9,8 +9,9 @@
   --ivory: #f5edd8;
   --ivory-deep: color-mix(in oklab, #f5edd8 86%, #c8a96e);
   --gold: #c8a050;
+  --gold-text: #7a5218;
   --gold-deep: #5c3d1a;
-  --navigation-gold: #967023;
+  --navigation-gold: #7f5a18;
   --gold-border: #c8a96e;
   --ink: #2c1a0a;
   --text-secondary: #5c3d1a;
@@ -25,7 +26,7 @@
 .font-sans { font-family: var(--font-sans); }
 
 .label-gold {
-  color: var(--gold);
+  color: var(--gold-text);
   font-family: var(--font-sans);
   font-size: 10px;
   letter-spacing: 2px;
@@ -35,6 +36,16 @@
 
 body {
   font-family: var(--font-sans);
+}
+
+a[href]:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 3px solid var(--gold-deep) !important;
+  outline-offset: 3px;
 }
 
 main {
@@ -65,9 +76,9 @@ main {
 .new-badge {
   background: linear-gradient(
     110deg,
-    var(--gold) 40%,
-    #f0d9a0 50%,
-    var(--gold) 60%
+    var(--gold-text) 40%,
+    #8a611c 50%,
+    var(--gold-text) 60%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -514,8 +525,12 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-scroll-chevron,
-  .brand-scroll-reveal {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

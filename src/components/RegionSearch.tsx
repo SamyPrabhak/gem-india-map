@@ -74,7 +74,7 @@ export function RegionSearch({ onPick }: Props) {
       className="absolute right-3 top-3 z-[1000] w-[calc(100%-64px)] max-w-[300px] sm:w-[300px]"
     >
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--gold)]" />
+        <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--gold)]" />
         <input
           type="text"
           value={query}
@@ -85,8 +85,13 @@ export function RegionSearch({ onPick }: Props) {
           onFocus={() => setOpen(true)}
           onKeyDown={onKey}
           placeholder="Search a state or island…"
+          role="combobox"
           aria-label="Search a state or island"
-          className="h-11 w-full rounded-full border border-[color:var(--gold-border)] bg-[color:var(--ivory)]/95 pl-9 pr-9 font-sans text-base text-[color:var(--ink)] shadow-sm outline-none backdrop-blur placeholder:text-[color:var(--text-muted)] focus:border-[color:var(--gold)] focus:ring-2 focus:ring-[color:var(--gold)]/30"
+          aria-autocomplete="list"
+          aria-expanded={open && query.trim().length > 0}
+          aria-controls="region-search-results"
+          aria-activedescendant={open && matches[activeIdx] ? `region-option-${matches[activeIdx].key.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : undefined}
+          className="h-11 w-full rounded-full border border-[color:var(--gold-border)] bg-[color:var(--ivory)]/95 pl-9 pr-11 font-sans text-base text-[color:var(--ink)] shadow-sm backdrop-blur placeholder:text-[color:var(--text-muted)] focus:border-[color:var(--gold-deep)] focus:ring-2 focus:ring-[color:var(--gold-deep)]/30"
         />
         {query && (
           <button
@@ -96,7 +101,7 @@ export function RegionSearch({ onPick }: Props) {
               setQuery("");
               setOpen(false);
             }}
-            className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-[color:var(--ink)]/50 hover:bg-[color:var(--gold)]/15 hover:text-[color:var(--ink)]"
+            className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-[color:var(--text-muted)] hover:bg-[color:var(--gold)]/15 hover:text-[color:var(--ink)]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -106,15 +111,19 @@ export function RegionSearch({ onPick }: Props) {
       {open && query.trim() && (
         <div className="mt-2 overflow-hidden rounded-xl border border-[color:var(--gold-border)] bg-[color:var(--ivory)]/98 shadow-lg backdrop-blur">
           {matches.length === 0 ? (
-            <div className="px-4 py-3 text-sm text-[color:var(--ink)]/55">
+            <div id="region-search-results" role="status" className="px-4 py-3 text-sm text-[color:var(--text-muted)]">
               No regions match
             </div>
           ) : (
-            <ul role="listbox" className="max-h-72 overflow-auto py-1">
+            <ul id="region-search-results" role="listbox" aria-label="Matching regions" className="max-h-72 overflow-auto py-1">
               {matches.map((o, i) => (
-                <li key={o.key}>
+                <li key={o.key} role="presentation">
                   <button
+                    id={`region-option-${o.key.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                     type="button"
+                    role="option"
+                    aria-selected={i === activeIdx}
+                    tabIndex={-1}
                     onMouseEnter={() => setActiveIdx(i)}
                     onClick={() => pick(o)}
                     className={`grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-2 text-left text-sm transition-colors ${

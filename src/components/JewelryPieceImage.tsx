@@ -124,7 +124,7 @@ export function JewelryPieceImage({ regionName, styleName, imageUrl, sourceLabel
 
       <figcaption className="label-gold flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
         <span className="truncate">{label ?? "Traditional Jewellery"}</span>
-        <span className="shrink-0 normal-case tracking-normal text-[11px] text-[color:var(--ink)]/50">
+            <span className="shrink-0 normal-case tracking-normal text-[11px] text-[color:var(--text-muted)]">
           {src
             ? (sourceLabel ?? "Source: Wikimedia Commons")
             : candidates.length > 0

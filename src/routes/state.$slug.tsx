@@ -63,7 +63,9 @@ function StatePage() {
 
   return (
     <main
-      className="min-h-screen"
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-dvh"
       style={{
         color: "var(--ink)",
       }}
@@ -72,7 +74,7 @@ function StatePage() {
         <Link
           to="/"
           search={{ region: slug }}
-          className="inline-flex items-center gap-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--gold)]"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-[color:var(--text-muted)] transition hover:text-[color:var(--gold-text)]"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Map
         </Link>
@@ -109,7 +111,7 @@ function StatePage() {
                   </div>
 
                   {p.source ? (
-                    <figcaption className="mt-2 text-center text-[11px] text-[color:var(--ink)]/50">
+                    <figcaption className="mt-2 text-center text-[11px] text-[color:var(--text-muted)]">
                       Source:{" "}
                       {/^https?:\/\//i.test(p.source) ? (
                         <a

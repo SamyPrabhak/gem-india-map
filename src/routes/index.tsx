@@ -85,7 +85,9 @@ function Index() {
     <>
       {!splashDone && <SplashScreen onComplete={() => setSplashDone(true)} />}
       <main
-        className="min-h-screen"
+        id="main-content"
+        tabIndex={-1}
+        className="min-h-dvh"
         style={{
           color: "var(--ink)",
         }}
@@ -96,7 +98,7 @@ function Index() {
             An Interactive Jewelry Map
           </p>
           <h1 className="mt-3 font-display text-4xl leading-tight sm:text-6xl md:text-7xl">
-            The Jewels of <span className="text-[color:var(--gold)]">India</span>
+            The Jewels of <span className="text-[color:var(--gold-text)]">India</span>
           </h1>
           <h2 className="mx-auto mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[color:var(--text-secondary)] sm:mt-5 sm:text-base md:text-lg">
             Discover the craftsmanship, materials, and cultural stories behind jewelry from every region of India, click any state to explore.
@@ -105,8 +107,8 @@ function Index() {
 
         <div className="mt-10 flex flex-col items-center gap-4">
           <GroupTabs active={group} onChange={setGroup} />
-          <p className="text-center text-sm text-[color:var(--text-muted)]">
-            Tap a highlighted region on the map to reveal its signature jewelry.
+          <p id="map-instructions" className="text-center text-sm text-[color:var(--text-muted)]">
+            Select a highlighted region or use the search box to reveal its signature jewelry.
           </p>
         </div>
 

@@ -14,3 +14,4 @@
 
 - [x] Move the New sparkle to Magazine only and remove the Lookbook page
 - [ ] Restore the Yearbook page when requested
+- [x] Improve keyboard, screen-reader, contrast, touch-target, and reduced-motion accessibility
